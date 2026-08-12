@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crowd Flow Optimiser — Real-time predictive crowd flow management with counterfactual replay and explainable AI rerouting for large-scale venues." />
+  <title>CrowdFlow AI — Predictive Crowd Optimiser</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TOP NAV
+══════════════════════════════════════════════════════════════ -->
+<header class="topbar" role="banner">
+  <div class="topbar__brand">
+    <div class="topbar__logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="13" stroke="url(#lg1)" stroke-width="2"/>
+        <path d="M8 14 C8 9, 14 6, 20 10 C20 15, 14 20, 8 18 Z" fill="url(#lg2)" opacity="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#fff"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28">
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28">
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div>
+      <h1 class="topbar__title">CrowdFlow <span class="gradient-text">AI</span></h1>
+      <p class="topbar__sub">Predictive Crowd Optimisation Engine</p>
+    </div>
+  </div>
+
+  <div class="topbar__status">
+    <div class="status-pill" id="ws-status-pill">
+      <div class="status-dot" id="ws-dot"></div>
+      <span id="ws-label">Connecting…</span>
+    </div>
+    <div class="status-pill" id="model-pill" style="display:none">
+      <div class="status-dot status-dot--purple"></div>
+      <span>ML Active</span>
+    </div>
+    <div class="phase-badge" id="phase-badge">–</div>
+  </div>
+
+  <div class="topbar__controls">
+    <button class="btn btn--primary" id="btn-start" onclick="startSim()">▶ Start</button>
+    <button class="btn btn--ghost"   id="btn-stop"  onclick="stopSim()"  disabled>⏸ Pause</button>
+    <button class="btn btn--ghost"   id="btn-reset" onclick="resetSim()">↺ Reset</button>
+    <button class="btn btn--accent"  id="btn-cf"    onclick="runCounterfactual()">⚡ Counterfactual</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MAIN LAYOUT
+══════════════════════════════════════════════════════════════ -->
+<main class="dashboard" role="main">
+
+  <!-- ── LEFT: Venue Map ─────────────────────────────────────── -->
+  <section class="panel panel--map" aria-label="Venue Map">
+    <div class="panel__header">
+      <h2 class="panel__title">Venue Map — Alpha Arena</h2>
+      <div class="panel__legend">
+        <span class="legend-item legend-item--green">🟢 Normal</span>
+        <span class="legend-item legend-item--yellow">🟡 Warning</span>
+        <span class="legend-item legend-item--red">🔴 Critical</span>
+        <span class="legend-item legend-item--blue">↗ Rerouted</span>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="venue-canvas" width="760" height="560" aria-label="Stadium flow map"></canvas>
+      <div class="canvas-overlay" id="canvas-overlay">
+        <p>Waiting for connection…</p>
+      </div>
+    </div>
+    <!-- Tick info bar -->
+    <div class="map-footer">
+      <span>Tick: <strong id="info-tick">–</strong></span>
+      <span>Sim time: <strong id="info-simtime">–</strong></span>
+      <span>Arrivals/s: <strong id="info-arrivals">–</strong></span>
+      <span>Crowd in venue: <strong id="info-total">–</strong></span>
+    </div>
+  </section>
+
+  <!-- ── RIGHT: Panels ─────────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <!-- Headline Metrics -->
+    <section class="panel panel--metrics" aria-label="Live Metrics">
+      <h2 class="panel__title">Live Metrics</h2>
+      <div class="metrics-grid">
+        <div class="metric-card" id="metric-peak">
+          <div class="metric-card__label">Peak Congestion</div>
+          <div class="metric-card__value" id="val-peak">–</div>
+          <div class="metric-card__sub">current highest node</div>
+        </div>
+        <div class="metric-card" id="metric-risk">
+          <div class="metric-card__label">Max ML Risk</div>
+          <div class="metric-card__value" id="val-risk">–</div>
+          <div class="metric-card__sub">P(bottleneck 60s)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card__label">Avg Wait Time</div>
+          <div class="metric-card__value" id="val-wait">–</div>
+          <div class="metric-card__sub">seconds estimated</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card__label">Active Reroutes</div>
+          <div class="metric-card__value" id="val-reroutes">–</div>
+          <div class="metric-card__sub">corridors redirected</div>
+        </div>
+      </div>
+
+      <!-- Lead-time headline -->
+      <div class="lead-time-banner" id="lead-time-banner" style="display:none">
+        <div class="lead-time-banner__icon">⚡</div>
+        <div>
+          <strong id="lead-time-text">Intervened Xs before bottleneck</strong>
+          <span id="lead-time-node"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Congestion Timeline Chart -->
+    <section class="panel panel--chart" aria-label="Congestion Timeline">
+      <h2 class="panel__title">Congestion Timeline</h2>
+      <div class="chart-wrap">
+        <canvas id="chart-timeline" aria-label="Node congestion over time"></canvas>
+      </div>
+    </section>
+
+    <!-- Cost Function Sliders -->
+    <section class="panel panel--sliders" aria-label="Cost Function Weights">
+      <h2 class="panel__title">Cost Function Weights <span class="tag">Live</span></h2>
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>α · Distance</span>
+          <span class="slider-val" id="val-alpha">0.40</span>
+        </label>
+        <input type="range" id="slider-alpha" class="slider" min="0" max="1" step="0.05" value="0.40"
+               oninput="updateWeight('alpha', this.value)" aria-label="Alpha distance weight" />
+
+        <label class="slider-label">
+          <span>β · Congestion</span>
+          <span class="slider-val" id="val-beta">0.40</span>
+        </label>
+        <input type="range" id="slider-beta" class="slider" min="0" max="1" step="0.05" value="0.40"
+               oninput="updateWeight('beta', this.value)" aria-label="Beta congestion weight" />
+
+        <label class="slider-label">
+          <span>γ · Wait Time</span>
+          <span class="slider-val" id="val-gamma">0.20</span>
+        </label>
+        <input type="range" id="slider-gamma" class="slider" min="0" max="1" step="0.05" value="0.20"
+               oninput="updateWeight('gamma', this.value)" aria-label="Gamma wait-time weight" />
+      </div>
+      <div class="cost-equation">
+        Cost = <span id="eq-alpha" class="eq-var">α</span>·Dist +
+               <span id="eq-beta"  class="eq-var">β</span>·Cong +
+               <span id="eq-gamma" class="eq-var">γ</span>·Wait
+      </div>
+    </section>
+
+    <!-- Reroute Decision Feed -->
+    <section class="panel panel--decisions" aria-label="Rerouting Decisions">
+      <h2 class="panel__title">AI Rerouting Decisions</h2>
+      <div class="decision-feed" id="decision-feed">
+        <p class="empty-state">No rerouting decisions yet…</p>
+      </div>
+    </section>
+
+  </aside>
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════
+     COUNTERFACTUAL MODAL
+══════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="cf-modal" role="dialog" aria-modal="true"
+     aria-label="Counterfactual Comparison" style="display:none">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title">⚡ Counterfactual Replay</h2>
+      <p class="modal__sub">Same scenario — with vs without AI rerouting</p>
+      <button class="modal__close" onclick="closeCF()" aria-label="Close modal">✕</button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="cf-summary" id="cf-summary" style="display:none">
+      <div class="cf-card cf-card--red">
+        <div class="cf-card__label">Without Rerouting</div>
+        <div class="cf-card__peak" id="cf-peak-without">–</div>
+        <div class="cf-card__sub">peak congestion</div>
+        <div class="cf-card__wait" id="cf-wait-without">–</div>
+        <div class="cf-card__sub">peak wait time</div>
+      </div>
+      <div class="cf-card cf-card--delta">
+        <div class="cf-card__label">AI Intervention</div>
+        <div class="cf-delta-icon">↓</div>
+        <div class="cf-card__peak" id="cf-reduction">–</div>
+        <div class="cf-card__sub">congestion reduced</div>
+        <div class="cf-card__wait" id="cf-wait-reduction">–</div>
+        <div class="cf-card__sub">wait time saved</div>
+      </div>
+      <div class="cf-card cf-card--green">
+        <div class="cf-card__label">With Rerouting</div>
+        <div class="cf-card__peak" id="cf-peak-with">–</div>
+        <div class="cf-card__sub">peak congestion</div>
+        <div class="cf-card__wait" id="cf-wait-with">–</div>
+        <div class="cf-card__sub">peak wait time</div>
+      </div>
+    </div>
+
+    <!-- Comparison chart -->
+    <div class="cf-chart-wrap">
+      <div class="cf-spinner" id="cf-spinner">
+        <div class="spinner"></div>
+        <p>Running counterfactual simulation…</p>
+      </div>
+      <canvas id="chart-cf" style="display:none" aria-label="Counterfactual comparison chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
