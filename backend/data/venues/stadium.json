@@ -1,0 +1,132 @@
+{
+  "venue": {
+    "id": "stadium",
+    "name": "Wankhede Stadium — IPL",
+    "type": "stadium",
+    "total_capacity": 42000,
+    "description": "42,000-seat IPL cricket stadium with 4 entry gates, 4 concourse zones, 2 stand tiers, VIP lounge, and emergency exits.",
+    "icon": "🏟️"
+  },
+  "nodes": [
+    {
+      "id": "GATE_A", "name": "Gate A — North Entry", "type": "gate",
+      "capacity": 2500, "service_rate": 120,
+      "position": { "x": 300, "y": 80 },
+      "description": "Primary north entry gate — main public access", "zone": "external"
+    },
+    {
+      "id": "GATE_B", "name": "Gate B — East Entry", "type": "gate",
+      "capacity": 3000, "service_rate": 150,
+      "position": { "x": 680, "y": 280 },
+      "description": "East entry — highest traffic during match days", "zone": "external"
+    },
+    {
+      "id": "GATE_C", "name": "Gate C — South Entry", "type": "gate",
+      "capacity": 2500, "service_rate": 120,
+      "position": { "x": 480, "y": 520 },
+      "description": "South entry — secondary access point", "zone": "external"
+    },
+    {
+      "id": "GATE_D", "name": "Gate D — West Entry", "type": "gate",
+      "capacity": 2000, "service_rate": 100,
+      "position": { "x": 100, "y": 320 },
+      "description": "West entry — smallest gate, near parking", "zone": "external"
+    },
+    {
+      "id": "CONCOURSE_N", "name": "North Concourse", "type": "concourse",
+      "capacity": 4000, "service_rate": 300,
+      "position": { "x": 300, "y": 200 },
+      "description": "North concourse — food, merch, toilets", "zone": "internal"
+    },
+    {
+      "id": "CONCOURSE_E", "name": "East Concourse", "type": "concourse",
+      "capacity": 5000, "service_rate": 400,
+      "position": { "x": 560, "y": 320 },
+      "description": "East concourse — primary high-traffic node", "zone": "internal"
+    },
+    {
+      "id": "CONCOURSE_S", "name": "South Concourse", "type": "concourse",
+      "capacity": 4000, "service_rate": 300,
+      "position": { "x": 380, "y": 430 },
+      "description": "South concourse — food court and toilets", "zone": "internal"
+    },
+    {
+      "id": "CONCOURSE_W", "name": "West Concourse", "type": "concourse",
+      "capacity": 3500, "service_rate": 250,
+      "position": { "x": 200, "y": 310 },
+      "description": "West concourse — quieter zone, overflow capacity", "zone": "internal"
+    },
+    {
+      "id": "JUNCTION_NE", "name": "NE Junction", "type": "junction",
+      "capacity": 2000, "service_rate": 500,
+      "position": { "x": 460, "y": 240 },
+      "description": "Northeast corridor junction — crossflow point", "zone": "internal"
+    },
+    {
+      "id": "JUNCTION_SW", "name": "SW Junction", "type": "junction",
+      "capacity": 2000, "service_rate": 500,
+      "position": { "x": 270, "y": 400 },
+      "description": "Southwest corridor junction — links west and south zones", "zone": "internal"
+    },
+    {
+      "id": "STAND_LOWER", "name": "Lower Stand", "type": "stand",
+      "capacity": 18000, "service_rate": 1000,
+      "position": { "x": 390, "y": 310 },
+      "description": "Lower tier seating — main bowl", "zone": "seating"
+    },
+    {
+      "id": "STAND_UPPER", "name": "Upper Stand", "type": "stand",
+      "capacity": 14000, "service_rate": 800,
+      "position": { "x": 390, "y": 250 },
+      "description": "Upper tier seating", "zone": "seating"
+    },
+    {
+      "id": "VIP_LOUNGE", "name": "VIP Lounge", "type": "vip",
+      "capacity": 800, "service_rate": 80,
+      "position": { "x": 390, "y": 180 },
+      "description": "Corporate hospitality — dedicated entry", "zone": "vip"
+    },
+    {
+      "id": "EMERGENCY_EXIT", "name": "Emergency Exit Hub", "type": "exit",
+      "capacity": 5000, "service_rate": 600,
+      "position": { "x": 560, "y": 430 },
+      "description": "Emergency + overflow exit — south-east", "zone": "external"
+    }
+  ],
+  "edges": [
+    { "id": "e1",  "source": "GATE_A",     "target": "CONCOURSE_N",  "capacity": 120, "distance": 80,  "bidirectional": true,  "type": "entry_corridor" },
+    { "id": "e2",  "source": "GATE_B",     "target": "CONCOURSE_E",  "capacity": 150, "distance": 70,  "bidirectional": true,  "type": "entry_corridor" },
+    { "id": "e3",  "source": "GATE_C",     "target": "CONCOURSE_S",  "capacity": 120, "distance": 75,  "bidirectional": true,  "type": "entry_corridor" },
+    { "id": "e4",  "source": "GATE_D",     "target": "CONCOURSE_W",  "capacity": 100, "distance": 60,  "bidirectional": true,  "type": "entry_corridor" },
+    { "id": "e5",  "source": "CONCOURSE_N","target": "JUNCTION_NE",  "capacity": 200, "distance": 110, "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e6",  "source": "CONCOURSE_E","target": "JUNCTION_NE",  "capacity": 250, "distance": 90,  "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e7",  "source": "CONCOURSE_S","target": "JUNCTION_SW",  "capacity": 200, "distance": 100, "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e8",  "source": "CONCOURSE_W","target": "JUNCTION_SW",  "capacity": 180, "distance": 95,  "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e9",  "source": "JUNCTION_NE","target": "STAND_LOWER",  "capacity": 350, "distance": 85,  "bidirectional": true,  "type": "stand_access" },
+    { "id": "e10", "source": "JUNCTION_SW","target": "STAND_LOWER",  "capacity": 300, "distance": 90,  "bidirectional": true,  "type": "stand_access" },
+    { "id": "e11", "source": "JUNCTION_NE","target": "STAND_UPPER",  "capacity": 250, "distance": 60,  "bidirectional": true,  "type": "stand_access" },
+    { "id": "e12", "source": "CONCOURSE_N","target": "VIP_LOUNGE",   "capacity": 60,  "distance": 50,  "bidirectional": true,  "type": "vip_corridor" },
+    { "id": "e13", "source": "CONCOURSE_N","target": "CONCOURSE_W",  "capacity": 150, "distance": 120, "bidirectional": true,  "type": "cross_corridor" },
+    { "id": "e14", "source": "CONCOURSE_E","target": "CONCOURSE_S",  "capacity": 200, "distance": 130, "bidirectional": true,  "type": "cross_corridor" },
+    { "id": "e15", "source": "CONCOURSE_W","target": "CONCOURSE_S",  "capacity": 160, "distance": 140, "bidirectional": true,  "type": "cross_corridor" },
+    { "id": "e16", "source": "CONCOURSE_E","target": "EMERGENCY_EXIT","capacity": 300,"distance": 100, "bidirectional": false, "type": "emergency" },
+    { "id": "e17", "source": "CONCOURSE_S","target": "EMERGENCY_EXIT","capacity": 300,"distance": 80,  "bidirectional": false, "type": "emergency" },
+    { "id": "e18", "source": "STAND_LOWER","target": "STAND_UPPER",  "capacity": 400, "distance": 40,  "bidirectional": true,  "type": "internal_ramp" },
+    { "id": "e19", "source": "GATE_B",     "target": "JUNCTION_NE",  "capacity": 120, "distance": 150, "bidirectional": true,  "type": "bypass_corridor" },
+    { "id": "e20", "source": "GATE_C",     "target": "JUNCTION_SW",  "capacity": 100, "distance": 140, "bidirectional": true,  "type": "bypass_corridor" }
+  ],
+  "event_phases": {
+    "pre":         { "duration_s": 3600, "arrival_multiplier": 0.3 },
+    "entry_surge": { "duration_s": 1800, "arrival_multiplier": 1.0 },
+    "event":       { "duration_s": 5400, "arrival_multiplier": 0.05 },
+    "interval":    { "duration_s": 900,  "arrival_multiplier": 0.6 },
+    "exit_surge":  { "duration_s": 1200, "arrival_multiplier": 0.0 },
+    "post":        { "duration_s": 1800, "arrival_multiplier": 0.0 }
+  },
+  "default_config": {
+    "alpha": 0.4, "beta": 0.4, "gamma": 0.2,
+    "congestion_threshold": 0.85, "reroute_hysteresis": 0.70,
+    "reroute_intensity": 0.25, "bottleneck_prediction_horizon_s": 60,
+    "tick_interval_s": 1, "demo_speed_multiplier": 60
+  }
+}

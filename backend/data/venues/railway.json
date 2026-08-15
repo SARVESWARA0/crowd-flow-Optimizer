@@ -1,0 +1,116 @@
+{
+  "venue": {
+    "id": "railway",
+    "name": "Mumbai CST — Suburban Railway Station",
+    "type": "railway_station",
+    "total_capacity": 28000,
+    "description": "Major Mumbai suburban railway station with 4 platforms, 2 foot over bridges, ticket counters, and multiple exits. Handles 500,000+ daily commuters.",
+    "icon": "🚉"
+  },
+  "nodes": [
+    {
+      "id": "PLATFORM_1", "name": "Platform 1 — Harbour", "type": "gate",
+      "capacity": 3000, "service_rate": 200,
+      "position": { "x": 120, "y": 120 },
+      "description": "Harbour line platform — moderate traffic", "zone": "external"
+    },
+    {
+      "id": "PLATFORM_2", "name": "Platform 2 — Western Local", "type": "gate",
+      "capacity": 4000, "service_rate": 250,
+      "position": { "x": 350, "y": 120 },
+      "description": "Western line platform — highest rush hour density", "zone": "external"
+    },
+    {
+      "id": "PLATFORM_3", "name": "Platform 3 — Central Local", "type": "gate",
+      "capacity": 3500, "service_rate": 220,
+      "position": { "x": 550, "y": 120 },
+      "description": "Central line platform — heavy peak traffic", "zone": "external"
+    },
+    {
+      "id": "PLATFORM_4", "name": "Platform 4 — Express", "type": "gate",
+      "capacity": 2500, "service_rate": 180,
+      "position": { "x": 700, "y": 120 },
+      "description": "Express train platform — periodic surges", "zone": "external"
+    },
+    {
+      "id": "FOB_NORTH", "name": "Foot Over Bridge — North", "type": "junction",
+      "capacity": 1800, "service_rate": 400,
+      "position": { "x": 250, "y": 250 },
+      "description": "Northern foot over bridge — narrow, bottleneck-prone", "zone": "internal"
+    },
+    {
+      "id": "FOB_SOUTH", "name": "Foot Over Bridge — South", "type": "junction",
+      "capacity": 2200, "service_rate": 500,
+      "position": { "x": 600, "y": 250 },
+      "description": "Southern foot over bridge — wider, primary crossing", "zone": "internal"
+    },
+    {
+      "id": "TICKET_AREA", "name": "Ticket Counter Hall", "type": "concourse",
+      "capacity": 3000, "service_rate": 300,
+      "position": { "x": 400, "y": 340 },
+      "description": "Ticket counters and UTS machines — queue formation zone", "zone": "internal"
+    },
+    {
+      "id": "CONCOURSE_MAIN", "name": "Main Concourse", "type": "concourse",
+      "capacity": 5000, "service_rate": 400,
+      "position": { "x": 400, "y": 430 },
+      "description": "Central concourse — merges all foot traffic", "zone": "internal"
+    },
+    {
+      "id": "FOOD_STALLS", "name": "Food Stall Area", "type": "concourse",
+      "capacity": 1500, "service_rate": 150,
+      "position": { "x": 200, "y": 430 },
+      "description": "Vendor area — creates lateral congestion during intervals", "zone": "internal"
+    },
+    {
+      "id": "MAIN_EXIT", "name": "Main Exit — East", "type": "exit",
+      "capacity": 4000, "service_rate": 500,
+      "position": { "x": 550, "y": 520 },
+      "description": "Primary station exit toward bus stand and taxi rank", "zone": "external"
+    },
+    {
+      "id": "WEST_EXIT", "name": "West Exit — Subway", "type": "exit",
+      "capacity": 2500, "service_rate": 350,
+      "position": { "x": 200, "y": 520 },
+      "description": "Secondary exit through underground subway", "zone": "external"
+    },
+    {
+      "id": "EMERGENCY_EXIT", "name": "Emergency Exit", "type": "exit",
+      "capacity": 3000, "service_rate": 600,
+      "position": { "x": 700, "y": 430 },
+      "description": "Emergency evacuation route — normally restricted", "zone": "external"
+    }
+  ],
+  "edges": [
+    { "id": "e1",  "source": "PLATFORM_1",     "target": "FOB_NORTH",      "capacity": 180, "distance": 60,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e2",  "source": "PLATFORM_2",     "target": "FOB_NORTH",      "capacity": 200, "distance": 50,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e3",  "source": "PLATFORM_3",     "target": "FOB_SOUTH",      "capacity": 200, "distance": 55,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e4",  "source": "PLATFORM_4",     "target": "FOB_SOUTH",      "capacity": 160, "distance": 65,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e5",  "source": "PLATFORM_2",     "target": "FOB_SOUTH",      "capacity": 150, "distance": 120, "bidirectional": true,  "type": "cross_bridge" },
+    { "id": "e6",  "source": "PLATFORM_3",     "target": "FOB_NORTH",      "capacity": 140, "distance": 130, "bidirectional": true,  "type": "cross_bridge" },
+    { "id": "e7",  "source": "FOB_NORTH",      "target": "TICKET_AREA",    "capacity": 220, "distance": 80,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e8",  "source": "FOB_SOUTH",      "target": "TICKET_AREA",    "capacity": 250, "distance": 70,  "bidirectional": true,  "type": "stairway" },
+    { "id": "e9",  "source": "TICKET_AREA",    "target": "CONCOURSE_MAIN", "capacity": 300, "distance": 50,  "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e10", "source": "FOB_NORTH",      "target": "FOOD_STALLS",    "capacity": 120, "distance": 90,  "bidirectional": true,  "type": "side_corridor" },
+    { "id": "e11", "source": "FOOD_STALLS",    "target": "CONCOURSE_MAIN", "capacity": 150, "distance": 60,  "bidirectional": true,  "type": "side_corridor" },
+    { "id": "e12", "source": "CONCOURSE_MAIN", "target": "MAIN_EXIT",      "capacity": 400, "distance": 80,  "bidirectional": false, "type": "exit_corridor" },
+    { "id": "e13", "source": "CONCOURSE_MAIN", "target": "WEST_EXIT",      "capacity": 280, "distance": 100, "bidirectional": false, "type": "exit_corridor" },
+    { "id": "e14", "source": "FOOD_STALLS",    "target": "WEST_EXIT",      "capacity": 150, "distance": 70,  "bidirectional": false, "type": "side_exit" },
+    { "id": "e15", "source": "FOB_SOUTH",      "target": "EMERGENCY_EXIT", "capacity": 300, "distance": 90,  "bidirectional": false, "type": "emergency" },
+    { "id": "e16", "source": "CONCOURSE_MAIN", "target": "EMERGENCY_EXIT", "capacity": 300, "distance": 110, "bidirectional": false, "type": "emergency" }
+  ],
+  "event_phases": {
+    "pre":         { "duration_s": 1800, "arrival_multiplier": 0.2 },
+    "entry_surge": { "duration_s": 3600, "arrival_multiplier": 1.0 },
+    "event":       { "duration_s": 7200, "arrival_multiplier": 0.4 },
+    "interval":    { "duration_s": 1800, "arrival_multiplier": 0.3 },
+    "exit_surge":  { "duration_s": 3600, "arrival_multiplier": 0.0 },
+    "post":        { "duration_s": 1800, "arrival_multiplier": 0.0 }
+  },
+  "default_config": {
+    "alpha": 0.3, "beta": 0.5, "gamma": 0.2,
+    "congestion_threshold": 0.80, "reroute_hysteresis": 0.65,
+    "reroute_intensity": 0.30, "bottleneck_prediction_horizon_s": 60,
+    "tick_interval_s": 1, "demo_speed_multiplier": 60
+  }
+}

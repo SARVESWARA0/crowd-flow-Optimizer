@@ -1,0 +1,130 @@
+{
+  "venue": {
+    "id": "kumbh",
+    "name": "Kumbh Mela — Sector 4 Sangam Ghat",
+    "type": "religious_gathering",
+    "total_capacity": 65000,
+    "description": "Kumbh Mela Sector 4 at Prayagraj with 3 riverbank ghats, 2 pontoon bridges, food courts, medical camps, and barricade checkpoints. Handles millions during Shahi Snan days.",
+    "icon": "🎪"
+  },
+  "nodes": [
+    {
+      "id": "GHAT_1", "name": "Ghat 1 — Sangam Main", "type": "gate",
+      "capacity": 8000, "service_rate": 400,
+      "position": { "x": 200, "y": 100 },
+      "description": "Primary bathing ghat — highest devotee density during Snan", "zone": "external"
+    },
+    {
+      "id": "GHAT_2", "name": "Ghat 2 — Ram Ghat", "type": "gate",
+      "capacity": 6000, "service_rate": 350,
+      "position": { "x": 450, "y": 80 },
+      "description": "Secondary ghat — overflow during peak hours", "zone": "external"
+    },
+    {
+      "id": "GHAT_3", "name": "Ghat 3 — Naya Ghat", "type": "gate",
+      "capacity": 5000, "service_rate": 300,
+      "position": { "x": 680, "y": 120 },
+      "description": "Newer ghat — less congested, used for crowd distribution", "zone": "external"
+    },
+    {
+      "id": "PONTOON_1", "name": "Pontoon Bridge 1", "type": "junction",
+      "capacity": 2500, "service_rate": 500,
+      "position": { "x": 300, "y": 220 },
+      "description": "Floating bridge — narrow, single-direction during peak", "zone": "internal"
+    },
+    {
+      "id": "PONTOON_2", "name": "Pontoon Bridge 2", "type": "junction",
+      "capacity": 3000, "service_rate": 600,
+      "position": { "x": 570, "y": 200 },
+      "description": "Main pontoon crossing — wider, bidirectional", "zone": "internal"
+    },
+    {
+      "id": "TEMPLE_AREA", "name": "Temple Complex", "type": "stand",
+      "capacity": 12000, "service_rate": 500,
+      "position": { "x": 400, "y": 300 },
+      "description": "Central temple and prayer area — long dwell times", "zone": "internal"
+    },
+    {
+      "id": "FOOD_COURT", "name": "Bhandara / Food Court", "type": "concourse",
+      "capacity": 4000, "service_rate": 300,
+      "position": { "x": 200, "y": 380 },
+      "description": "Free food distribution (Bhandara) and vendor area", "zone": "internal"
+    },
+    {
+      "id": "MEDICAL_CAMP", "name": "Medical Camp", "type": "vip",
+      "capacity": 1000, "service_rate": 100,
+      "position": { "x": 600, "y": 380 },
+      "description": "First aid and medical services — critical during heat waves", "zone": "internal"
+    },
+    {
+      "id": "CHECKPOINT_1", "name": "Barricade Checkpoint — West", "type": "concourse",
+      "capacity": 3500, "service_rate": 350,
+      "position": { "x": 120, "y": 300 },
+      "description": "Police barricade and crowd channeling point", "zone": "internal"
+    },
+    {
+      "id": "CHECKPOINT_2", "name": "Barricade Checkpoint — East", "type": "concourse",
+      "capacity": 3500, "service_rate": 350,
+      "position": { "x": 680, "y": 300 },
+      "description": "Eastern police checkpoint — entry regulation", "zone": "internal"
+    },
+    {
+      "id": "MAIN_ROAD", "name": "Main Marg (Road)", "type": "concourse",
+      "capacity": 8000, "service_rate": 600,
+      "position": { "x": 400, "y": 440 },
+      "description": "Central arterial road connecting all sectors", "zone": "internal"
+    },
+    {
+      "id": "EXIT_ROUTE_1", "name": "Exit — Bus Stand", "type": "exit",
+      "capacity": 5000, "service_rate": 500,
+      "position": { "x": 250, "y": 520 },
+      "description": "Exit toward temporary bus terminus", "zone": "external"
+    },
+    {
+      "id": "EXIT_ROUTE_2", "name": "Exit — Railway Side", "type": "exit",
+      "capacity": 4000, "service_rate": 400,
+      "position": { "x": 550, "y": 520 },
+      "description": "Exit toward Prayagraj Junction railway station", "zone": "external"
+    },
+    {
+      "id": "EMERGENCY_ASSEMBLY", "name": "Emergency Assembly Point", "type": "exit",
+      "capacity": 10000, "service_rate": 800,
+      "position": { "x": 400, "y": 530 },
+      "description": "Emergency evacuation assembly area", "zone": "external"
+    }
+  ],
+  "edges": [
+    { "id": "e1",  "source": "GHAT_1",       "target": "PONTOON_1",          "capacity": 300, "distance": 100, "bidirectional": true,  "type": "ghat_access" },
+    { "id": "e2",  "source": "GHAT_2",       "target": "PONTOON_1",          "capacity": 250, "distance": 120, "bidirectional": true,  "type": "ghat_access" },
+    { "id": "e3",  "source": "GHAT_2",       "target": "PONTOON_2",          "capacity": 280, "distance": 90,  "bidirectional": true,  "type": "ghat_access" },
+    { "id": "e4",  "source": "GHAT_3",       "target": "PONTOON_2",          "capacity": 250, "distance": 110, "bidirectional": true,  "type": "ghat_access" },
+    { "id": "e5",  "source": "PONTOON_1",    "target": "CHECKPOINT_1",       "capacity": 200, "distance": 80,  "bidirectional": true,  "type": "bridge_path" },
+    { "id": "e6",  "source": "PONTOON_2",    "target": "CHECKPOINT_2",       "capacity": 250, "distance": 75,  "bidirectional": true,  "type": "bridge_path" },
+    { "id": "e7",  "source": "CHECKPOINT_1", "target": "TEMPLE_AREA",        "capacity": 300, "distance": 120, "bidirectional": true,  "type": "main_path" },
+    { "id": "e8",  "source": "CHECKPOINT_2", "target": "TEMPLE_AREA",        "capacity": 300, "distance": 100, "bidirectional": true,  "type": "main_path" },
+    { "id": "e9",  "source": "CHECKPOINT_1", "target": "FOOD_COURT",         "capacity": 200, "distance": 60,  "bidirectional": true,  "type": "side_path" },
+    { "id": "e10", "source": "CHECKPOINT_2", "target": "MEDICAL_CAMP",       "capacity": 150, "distance": 70,  "bidirectional": true,  "type": "side_path" },
+    { "id": "e11", "source": "TEMPLE_AREA",  "target": "MAIN_ROAD",          "capacity": 400, "distance": 90,  "bidirectional": true,  "type": "main_path" },
+    { "id": "e12", "source": "FOOD_COURT",   "target": "MAIN_ROAD",          "capacity": 250, "distance": 80,  "bidirectional": true,  "type": "side_path" },
+    { "id": "e13", "source": "MEDICAL_CAMP", "target": "MAIN_ROAD",          "capacity": 200, "distance": 85,  "bidirectional": true,  "type": "side_path" },
+    { "id": "e14", "source": "MAIN_ROAD",    "target": "EXIT_ROUTE_1",       "capacity": 350, "distance": 100, "bidirectional": false, "type": "exit_path" },
+    { "id": "e15", "source": "MAIN_ROAD",    "target": "EXIT_ROUTE_2",       "capacity": 300, "distance": 110, "bidirectional": false, "type": "exit_path" },
+    { "id": "e16", "source": "MAIN_ROAD",    "target": "EMERGENCY_ASSEMBLY", "capacity": 500, "distance": 70,  "bidirectional": false, "type": "emergency" },
+    { "id": "e17", "source": "PONTOON_1",    "target": "PONTOON_2",          "capacity": 180, "distance": 200, "bidirectional": true,  "type": "cross_path" },
+    { "id": "e18", "source": "GHAT_1",       "target": "CHECKPOINT_1",       "capacity": 200, "distance": 150, "bidirectional": true,  "type": "bypass" }
+  ],
+  "event_phases": {
+    "pre":         { "duration_s": 7200, "arrival_multiplier": 0.4 },
+    "entry_surge": { "duration_s": 3600, "arrival_multiplier": 1.0 },
+    "event":       { "duration_s": 10800,"arrival_multiplier": 0.15 },
+    "interval":    { "duration_s": 3600, "arrival_multiplier": 0.5 },
+    "exit_surge":  { "duration_s": 5400, "arrival_multiplier": 0.0 },
+    "post":        { "duration_s": 3600, "arrival_multiplier": 0.0 }
+  },
+  "default_config": {
+    "alpha": 0.25, "beta": 0.55, "gamma": 0.20,
+    "congestion_threshold": 0.80, "reroute_hysteresis": 0.60,
+    "reroute_intensity": 0.35, "bottleneck_prediction_horizon_s": 90,
+    "tick_interval_s": 1, "demo_speed_multiplier": 60
+  }
+}

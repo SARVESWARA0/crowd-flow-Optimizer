@@ -1,0 +1,116 @@
+{
+  "venue": {
+    "id": "airport",
+    "name": "Delhi T3 — Airport Terminal",
+    "type": "airport_terminal",
+    "total_capacity": 35000,
+    "description": "Domestic terminal with check-in hall, dual security checkpoints, retail zone, food court, 4 boarding gates, and immigration area. Handles 700+ flights daily.",
+    "icon": "✈️"
+  },
+  "nodes": [
+    {
+      "id": "CHECKIN_HALL", "name": "Check-in Hall", "type": "gate",
+      "capacity": 5000, "service_rate": 400,
+      "position": { "x": 400, "y": 80 },
+      "description": "Main check-in counters and self-service kiosks", "zone": "external"
+    },
+    {
+      "id": "SECURITY_1", "name": "Security Check — Lane A", "type": "junction",
+      "capacity": 2000, "service_rate": 300,
+      "position": { "x": 250, "y": 200 },
+      "description": "Primary security screening lane — X-ray and pat-down", "zone": "internal"
+    },
+    {
+      "id": "SECURITY_2", "name": "Security Check — Lane B", "type": "junction",
+      "capacity": 2000, "service_rate": 300,
+      "position": { "x": 550, "y": 200 },
+      "description": "Secondary security lane — overflow during peak", "zone": "internal"
+    },
+    {
+      "id": "RETAIL_AREA", "name": "Duty-Free & Retail", "type": "concourse",
+      "capacity": 4000, "service_rate": 350,
+      "position": { "x": 400, "y": 300 },
+      "description": "Duty-free shops and retail corridor — dwell zone", "zone": "internal"
+    },
+    {
+      "id": "FOOD_COURT", "name": "Food Court", "type": "concourse",
+      "capacity": 3000, "service_rate": 250,
+      "position": { "x": 200, "y": 350 },
+      "description": "Restaurants and cafes — high dwell time", "zone": "internal"
+    },
+    {
+      "id": "WAITING_LOUNGE", "name": "Waiting Lounge", "type": "concourse",
+      "capacity": 4500, "service_rate": 400,
+      "position": { "x": 600, "y": 350 },
+      "description": "Central waiting and seating area", "zone": "internal"
+    },
+    {
+      "id": "GATE_1", "name": "Boarding Gate 1", "type": "stand",
+      "capacity": 3000, "service_rate": 200,
+      "position": { "x": 120, "y": 470 },
+      "description": "Gate 1 — narrow-body aircraft, frequent departures", "zone": "internal"
+    },
+    {
+      "id": "GATE_2", "name": "Boarding Gate 2", "type": "stand",
+      "capacity": 3500, "service_rate": 220,
+      "position": { "x": 320, "y": 470 },
+      "description": "Gate 2 — wide-body aircraft, international", "zone": "internal"
+    },
+    {
+      "id": "GATE_3", "name": "Boarding Gate 3", "type": "stand",
+      "capacity": 3000, "service_rate": 200,
+      "position": { "x": 500, "y": 470 },
+      "description": "Gate 3 — domestic high-frequency", "zone": "internal"
+    },
+    {
+      "id": "GATE_4", "name": "Boarding Gate 4", "type": "stand",
+      "capacity": 2500, "service_rate": 180,
+      "position": { "x": 680, "y": 470 },
+      "description": "Gate 4 — remote stand, bus boarding", "zone": "internal"
+    },
+    {
+      "id": "IMMIGRATION", "name": "Immigration Hall", "type": "concourse",
+      "capacity": 2500, "service_rate": 200,
+      "position": { "x": 400, "y": 400 },
+      "description": "Immigration and passport control — long queues", "zone": "internal"
+    },
+    {
+      "id": "ARRIVAL_EXIT", "name": "Arrival Hall Exit", "type": "exit",
+      "capacity": 4000, "service_rate": 500,
+      "position": { "x": 400, "y": 540 },
+      "description": "Arrival hall exit — taxi, metro, and pickup zone", "zone": "external"
+    }
+  ],
+  "edges": [
+    { "id": "e1",  "source": "CHECKIN_HALL",   "target": "SECURITY_1",     "capacity": 250, "distance": 80,  "bidirectional": false, "type": "security_lane" },
+    { "id": "e2",  "source": "CHECKIN_HALL",   "target": "SECURITY_2",     "capacity": 250, "distance": 90,  "bidirectional": false, "type": "security_lane" },
+    { "id": "e3",  "source": "SECURITY_1",     "target": "RETAIL_AREA",    "capacity": 200, "distance": 60,  "bidirectional": false, "type": "post_security" },
+    { "id": "e4",  "source": "SECURITY_2",     "target": "RETAIL_AREA",    "capacity": 200, "distance": 65,  "bidirectional": false, "type": "post_security" },
+    { "id": "e5",  "source": "SECURITY_1",     "target": "FOOD_COURT",     "capacity": 150, "distance": 70,  "bidirectional": false, "type": "side_corridor" },
+    { "id": "e6",  "source": "SECURITY_2",     "target": "WAITING_LOUNGE", "capacity": 180, "distance": 75,  "bidirectional": false, "type": "side_corridor" },
+    { "id": "e7",  "source": "RETAIL_AREA",    "target": "FOOD_COURT",     "capacity": 200, "distance": 80,  "bidirectional": true,  "type": "cross_corridor" },
+    { "id": "e8",  "source": "RETAIL_AREA",    "target": "WAITING_LOUNGE", "capacity": 220, "distance": 70,  "bidirectional": true,  "type": "cross_corridor" },
+    { "id": "e9",  "source": "RETAIL_AREA",    "target": "IMMIGRATION",    "capacity": 180, "distance": 50,  "bidirectional": true,  "type": "main_corridor" },
+    { "id": "e10", "source": "FOOD_COURT",     "target": "GATE_1",         "capacity": 150, "distance": 100, "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e11", "source": "FOOD_COURT",     "target": "GATE_2",         "capacity": 160, "distance": 90,  "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e12", "source": "WAITING_LOUNGE", "target": "GATE_3",         "capacity": 170, "distance": 85,  "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e13", "source": "WAITING_LOUNGE", "target": "GATE_4",         "capacity": 140, "distance": 95,  "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e14", "source": "IMMIGRATION",    "target": "GATE_2",         "capacity": 180, "distance": 70,  "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e15", "source": "IMMIGRATION",    "target": "GATE_3",         "capacity": 180, "distance": 80,  "bidirectional": true,  "type": "gate_corridor" },
+    { "id": "e16", "source": "IMMIGRATION",    "target": "ARRIVAL_EXIT",   "capacity": 300, "distance": 60,  "bidirectional": false, "type": "arrival_exit" }
+  ],
+  "event_phases": {
+    "pre":         { "duration_s": 3600, "arrival_multiplier": 0.25 },
+    "entry_surge": { "duration_s": 2700, "arrival_multiplier": 1.0 },
+    "event":       { "duration_s": 5400, "arrival_multiplier": 0.3 },
+    "interval":    { "duration_s": 1800, "arrival_multiplier": 0.5 },
+    "exit_surge":  { "duration_s": 2700, "arrival_multiplier": 0.0 },
+    "post":        { "duration_s": 1800, "arrival_multiplier": 0.0 }
+  },
+  "default_config": {
+    "alpha": 0.35, "beta": 0.45, "gamma": 0.20,
+    "congestion_threshold": 0.82, "reroute_hysteresis": 0.65,
+    "reroute_intensity": 0.30, "bottleneck_prediction_horizon_s": 60,
+    "tick_interval_s": 1, "demo_speed_multiplier": 60
+  }
+}

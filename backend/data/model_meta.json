@@ -1,0 +1,42 @@
+{
+  "train_samples": 212160,
+  "test_samples": 53040,
+  "positive_rate": 0.12585972850678734,
+  "test_accuracy": 0.9954185520361991,
+  "test_f1": 0.9816672953602414,
+  "test_roc_auc": 0.9998149751938176,
+  "cv_roc_auc_mean": 0.9997390970569826,
+  "cv_roc_auc_std": 3.253904455573978e-05,
+  "feature_importances": {
+    "current_crowd": 0.243946,
+    "capacity": 0.04438,
+    "crowd_pct": 0.45554,
+    "inflow_rate": 0.06433,
+    "outflow_rate": 0.085594,
+    "queue_length": 0.0,
+    "avg_neighbor_density": 0.096854,
+    "minutes_since_phase_start": 0.009357,
+    "phase_pre": 0.0,
+    "phase_entry_surge": 0.0,
+    "phase_event": 0.0,
+    "phase_interval": 0.0,
+    "phase_exit_surge": 0.0,
+    "phase_post": 0.0
+  },
+  "feature_columns": [
+    "current_crowd",
+    "capacity",
+    "crowd_pct",
+    "inflow_rate",
+    "outflow_rate",
+    "queue_length",
+    "avg_neighbor_density",
+    "minutes_since_phase_start",
+    "phase_pre",
+    "phase_entry_surge",
+    "phase_event",
+    "phase_interval",
+    "phase_exit_surge",
+    "phase_post"
+  ]
+}
